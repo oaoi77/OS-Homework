@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · I2T2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">I2T2<span>.</span></a>
+      <nav>
+        <a href="about.html" class="active">About</a>
+        <a href="department.html">Department</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1 class="logo">I2T2<span>.</span></h1>
+      <p class="tagline">Intermediate 2 — Team 2</p>
+    </div>
+
+    <main class="grid">
+      <section class="full" id="intro">
+        <h2>Introduction</h2>
+        <p class="lead">I2T2 stands for task Intermediate 2 of Team 2</p>
+      </section>
+
+      <section class="full" id="company">
+        <h2>Company Information</h2>
+        <p><strong>Name:</strong> I2T2 Ltd.</p>
+        <p><strong>Address:</strong> Bécsi út 96/B, 1034 Budapest, Hungary</p>
+        <p><strong>Tax number:</strong> 12345678-2-41</p>
+      </section>
+
+      <section class="full" id="contact">
+        <h2>Contact</h2>
+        <form class="contact-form" id="contact-form">
+          <input type="checkbox" name="botcheck" style="display: none">
+
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <textarea name="message" placeholder="Your message" required></textarea>
+          <button type="submit">Send message</button>
+          <p class="form-status" id="form-status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>Lab Operating System · Nguyen Quang Huy, Do Bao Nhi</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button');
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending...';
+
+      try {
+        const res = await fetch('contact.php', {
+          method: 'POST',
+          body: new FormData(form)
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+        status.className = 'form-status ok';
+        status.textContent = 'Thanks! Your message has been sent.';
+        form.reset();
+      } catch (err) {
+        status.className = 'form-status err';
+        status.textContent = 'Something went wrong. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

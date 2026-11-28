@@ -246,6 +246,14 @@ p { margin: 0; font-size: 17px; }
 .post-card .meta { margin-top: auto; font-size: 13px; color: var(--muted); }
 .read-more { font-size: 14px; font-weight: 600; color: var(--pink-ink); }
 
+/* Home page buttons */
+.home-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
 /* Blog post page */
 .article {
   max-width: 760px;
